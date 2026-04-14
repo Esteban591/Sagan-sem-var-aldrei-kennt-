@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Óseð Saga — Hvernig spænsk matvæli breyttu heimsmatargerð</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rust: #C1440E;
+    --rust-light: #E8623A;
+    --rust-dark: #8B2E07;
+    --cream: #F7F0E6;
+    --parchment: #EDE3D0;
+    --ink: #1A1208;
+    --ink-muted: #4A3728;
+    --ink-faint: #8C7B6B;
+    --gold: #C49A1A;
+    --gold-light: #E8C84A;
+    --white: #FDFAF5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background-color: var(--ink);
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/1280px-Camponotus_flavomarginatus_ant.jpg');
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Mercado_de_San_Miguel%2C_Madrid.jpg/1280px-Mercado_de_San_Miguel%2C_Madrid.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.28;
+    filter: sepia(40%);
+  }
+
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,18,8,0.6) 0%, rgba(26,18,8,0.85) 100%);
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-eyebrow {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rust-light);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: rgba(253,250,245,0.75);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .hero-meta span {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-top: 1px solid var(--gold);
+    padding-top: 0.5rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(253,250,245,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 2;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  /* ── INTRO SECTION ── */
+  .intro {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .intro p {
+    font-size: 1.3rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .intro p strong {
+    color: var(--rust);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    text-align: center;
+    padding: 3rem 2rem 1rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section { padding: 2rem 2rem 5rem; }
+
+  .timeline {
+    max-width: 760px;
+    margin: 3rem auto 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 110px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--parchment);
+    border-left: 1px dashed var(--rust);
+    opacity: 0.6;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .tl-item.visible { opacity: 1; transform: translateY(0); }
+
+  .tl-year {
+    text-align: right;
+    padding-top: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--rust);
+    font-weight: 700;
+    position: relative;
+  }
+
+  .tl-year::after {
+    content: '';
+    position: absolute;
+    right: -2.4rem;
+    top: 10px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rust);
+    border: 2px solid var(--cream);
+    outline: 1px solid var(--rust);
+  }
+
+  .tl-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .tl-content p {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* ── INGREDIENTS ── */
+  .ingredients-section {
+    background: var(--ink);
+    padding: 5rem 2rem;
+  }
+
+  .ingredients-section .section-title { color: var(--white); }
+  .ingredients-section .section-label { color: var(--gold); }
+
+  .ing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+  }
+
+  .ing-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+  }
+
+  .ing-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) brightness(0.7);
+    transition: filter 0.4s ease, transform 0.5s ease;
+    display: block;
+  }
+
+  .ing-card:hover img {
+    filter: sepia(0%) brightness(0.85);
+    transform: scale(1.04);
+  }
+
+  .ing-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.95) 0%, rgba(26,18,8,0.2) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+    transition: background 0.4s ease;
+  }
+
+  .ing-tag-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(232,200,74,0.4);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+    width: fit-content;
+  }
+
+  .ing-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+  }
+
+  .ing-origin {
+    font-size: 0.85rem;
+    color: rgba(253,250,245,0.6);
+    font-style: italic;
+  }
+
+  .ing-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  .ing-card:hover .ing-detail { max-height: 200px; }
+
+  .ing-story {
+    font-size: 0.9rem;
+    color: rgba(253,250,245,0.8);
+    line-height: 1.6;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(253,250,245,0.15);
+    margin-top: 0.5rem;
+  }
+
+  /* ── WORLD IMPACT ── */
+  .world-section { padding: 5rem 2rem; }
+
+  .world-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 3rem auto 0;
+  }
+
+  .world-card {
+    border: 1px solid var(--parchment);
+    border-top: 3px solid var(--rust);
+    padding: 1.75rem;
+    background: var(--white);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .world-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,18,8,0.08);
+  }
+
+  .world-region {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .world-text {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  /* ── QUOTES ── */
+  .quotes-section {
+    background: var(--parchment);
+    padding: 5rem 2rem;
+  }
+
+  .quote-block {
+    max-width: 680px;
+    margin: 2.5rem auto;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--rust);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  cite {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-style: normal;
+  }
+
+  /* ── FULL STORY CARDS ── */
+  .stories-section { padding: 5rem 2rem; background: var(--white); }
+
+  .story-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 3rem auto;
+    border: 1px solid var(--parchment);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .story-card.visible { opacity: 1; transform: translateY(0); }
+
+  .story-card.reverse { direction: rtl; }
+  .story-card.reverse > * { direction: ltr; }
+
+  .story-img {
+    overflow: hidden;
+    min-height: 350px;
+  }
+
+  .story-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(10%);
+    transition: transform 0.5s ease;
+  }
+
+  .story-card:hover .story-img img { transform: scale(1.04); }
+
+  .story-text {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--white);
+  }
+
+  .story-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .story-ingredient {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.75rem;
+  }
+
+  .story-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .story-body {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+
+  .story-impact {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .impact-chip {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    background: var(--cream);
+    border: 1px solid var(--parchment);
+    color: var(--ink-muted);
+    border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(253,250,245,0.5);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--gold); font-weight: 600; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .timeline::before { left: 70px; }
+    .timeline { padding-left: 0; }
+    .tl-item { grid-template-columns: 70px 1fr; gap: 1.25rem; }
+    .tl-year::after { right: -1.8rem; }
+    .story-card { grid-template-columns: 1fr; }
+    .story-card.reverse { direction: ltr; }
+    .story-img { min-height: 220px; }
+    .story-text { padding: 2rem; }
+    .hero-meta { flex-direction: column; gap: 1rem; align-items: center; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(26,18,8,0.0);
+    backdrop-filter: blur(0px);
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(26,18,8,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(196,154,26,0.2);
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* divider ornament */
+  .ornament {
+    text-align: center;
+    color: var(--rust);
+    opacity: 0.5;
+    font-size: 1.2rem;
+    padding: 0.5rem 0;
+    letter-spacing: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-brand" href="#">Óseð Saga</a>
+  <ul class="nav-links">
+    <li><a href="#timeline">Tímalína</a></li>
+    <li><a href="#hráefni">Hráefni</a></li>
+    <li><a href="#heimurinn">Heimurinn</a></li>
+    <li><a href="#sögur">Sögurnar</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Skólverkefni — matur og saga</p>
+    <h1 class="hero-title">Hin <em>Óseða</em> Saga</h1>
+    <p class="hero-sub">Hvernig spænsk landnám á Ameríku færði hráefni sem endurskrifuðu eldhús heimsins — að eilífu.</p>
+    <div class="hero-meta">
+      <span>1492 – í dag</span>
+      <span>6 lykilhráefni</span>
+      <span>5 heimsálfar umbreyttar</span>
+    </div>
+  </div>
+  <div class="scroll-hint">▼ &nbsp; skrunaðu niður</div>
+</section>
+
+<!-- ══ INTRO ══ -->
+<section class="intro">
+  <p>Árið 1492 sigldi Kristófer Kólumbus vestur á við vegna Spánar. Hann var að leita að kryddi. Hann fann <strong>heimsbyltingu</strong>. Hráefnin sem spænsku landnemar tóku með sér frá Ameríku — tómatar, kartöflur, chili, kókó, maís og vanilla — breyttu ekki bara matargerð. Þau breyttu sögu mannkyns.</p>
+</section>
+
+<div class="ornament">— ✦ —</div>
+
+<!-- ══ TIMELINE ══ -->
+<section class="timeline-section" id="timeline">
+  <div class="section-header">
+    <span class="section-label">Sögulegt samhengi</span>
+    <h2 class="section-title">Tímalína breytinganna</h2>
+  </div>
+  <div class="timeline" id="tl">
+    <div class="tl-item">
+      <div class="tl-year">1492</div>
+      <div class="tl-content">
+        <h3>Kólumbus kemur til Ameríku</h3>
+        <p>Spánn opnar dyrnar að hráefnum sem voru óþekkt í Evrópu, Asíu og Afríku. Kólumbíska skiptin hefjast — ein stærsta matarbyltingin í sögu mannkyns.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1519</div>
+      <div class="tl-content">
+        <h3>Hernán Cortés flytur súkkulaði til Spánar</h3>
+        <p>Kakó, heilagt hjá Astekum, berst til spænska hirðsins. Evrópa skilur það ekki — og verður svo hlökkuð eftir því.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1570</div>
+      <div class="tl-content">
+        <h3>Tómatinn kemur til Ítalíu um Spán</h3>
+        <p>Ítalir kalla hann <em>pomo d'oro</em> — gullið epli. Þeir rækta hann fyrst sem skreytingaplöntu. Tveimur öldum síðar verður hann sál ítölskrar matargerðar.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1600</div>
+      <div class="tl-content">
+        <h3>Kartöflur bjarga Norður-Evrópu</h3>
+        <p>Spánn græðir kartöflur á Kanaríeyjum. Þær breiðast norður á bóginn og enduðu hungursneyðar á Írlandi, í Þýskalandi og Rússlandi.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1700</div>
+      <div class="tl-content">
+        <h3>Chili verður óaðskiljanlegur hluti asískrar matargerðar</h3>
+        <p>Portúgalsmenn (um spænskar leiðir) flytja chili til Indlands og Kína. Kóresk kimchi, indverskur karri og Sichuan matargerð umbreytast að eilífu.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Í dag</div>
+      <div class="tl-content">
+        <h3>Spænskar arfleifðarplöntur fæða milljarða</h3>
+        <p>Maís er í dag mest ræktuð uppskera jarðarinnar. Kartaflan fæðir meira en þrjá milljarða manna. Ómögulegt er að hugsa sér nútímalegan mat án þessara hráefna.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INGREDIENTS GRID ══ -->
+<section class="ingredients-section" id="hráefni">
+  <div class="section-header">
+    <span class="section-label">Sex hráefni sem breyttu heiminum</span>
+    <h2 class="section-title" style="color:var(--white)">Sveif yfir til að uppgötva söguna</h2>
+  </div>
+  <div class="ing-grid">
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg" alt="Tómatar" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Frá Mexíkó til heimsins</div>
+        <div class="ing-name">Tómatur</div>
+        <div class="ing-origin">Astekamenning → Spánn → Evrópa</div>
+        <div class="ing-detail">
+          <p class="ing-story">Í tvær aldir trúðu Evrópubúar að tómatinn væri eitraður. Hann var ræktaður eingöngu sem skreytingaplanta. Loks varð hann sál ítölskrar matargerðar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/1280px-Patates.jpg" alt="Kartöflur" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Bjargaði milljónum</div>
+        <div class="ing-name">Kartafla</div>
+        <div class="ing-origin">Inka-Perú → Spánn → Norður-Evrópa</div>
+        <div class="ing-detail">
+          <p class="ing-story">Inkarnir ræktuðu þúsundir afbrigða í 8.000 ár. Þegar kartaflasjúkdómurinn skall á Írlandi 1845, dó ein milljón manns.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Chili_pepper_2_amk.jpg/1280px-Chili_pepper_2_amk.jpg" alt="Chili pipar" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Endurskrifaði asíska matargerð</div>
+        <div class="ing-name">Chili pipar</div>
+        <div class="ing-origin">Mið-Ameríka → Spánn → Asía</div>
+        <div class="ing-detail">
+          <p class="ing-story">Kólumbus var að leita að svörtum pipar þegar hann fann chili. Hann kallaði hann ranglega "pipar" — nafn sem festist við hann að eilífu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Chocolate_%28blue_background%29.jpg/1280px-Chocolate_%28blue_background%29.jpg" alt="Súkkulaði" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Heilag gjaldmiðill Asteka</div>
+        <div class="ing-name">Kakó / Súkkulaði</div>
+        <div class="ing-origin">Astekamenning → Spánn → Evrópa</div>
+        <div class="ing-detail">
+          <p class="ing-story">Astekarnir notuðu kakóbaunir sem gjaldmiðil. Þræll kostaði 100 baunir. Cortés tók drykkinn með til Spánar og Evrópa varð brjáluð í súkkulaði.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg/800px-Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg" alt="Maís" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Mest ræktaða uppskera jarðar</div>
+        <div class="ing-name">Maís</div>
+        <div class="ing-origin">Mexíkó → Spánn → Afríka og Asía</div>
+        <div class="ing-detail">
+          <p class="ing-story">Ræktuð í Mexíkó í 9.000 ár úr villtum grasi. Í dag er maís grundvöllur mannlegrar næringar á öllum heimsálfum.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Vanilla_planifolia_MS_4052.jpg/800px-Vanilla_planifolia_MS_4052.jpg" alt="Vanilía" loading="lazy">
+      <div class="ing-overlay">
+        <div class="ing-tag-pill">Sjaldgæfasta bragðið á jörðinni</div>
+        <div class="ing-name">Vanilía</div>
+        <div class="ing-origin">Totonac-Mexíkó → Spánn → Heimurinn</div>
+        <div class="ing-detail">
+          <p class="ing-story">Í 300 ár gat vanilían aðeins vaxið í Mexíkó. Árið 1841 uppgötvaði 12 ára þræll að ræktunin á Réunion-eyju leyndi sér í handfrævun.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ WORLD IMPACT ══ -->
+<section class="world-section" id="heimurinn">
+  <div class="section-header">
+    <span class="section-label">Áhrif á heimssvæði</span>
+    <h2 class="section-title">Hvernig heimurinn breyttist</h2>
+  </div>
+  <div class="world-grid">
+    <div class="world-card">
+      <div class="world-region">Ítalía og Miðjarðarhafssvæðið</div>
+      <p class="world-text">Tómatinn varð sál ítölskrar matargerðar. Pasta al pomodoro, Margherita pizza — ómögulegar án þess að Spánn hafi verið milliliður frá Mexíkó.</p>
+    </div>
+    <div class="world-card">
+      <div class="world-region">Indland og Suður-Asía</div>
+      <p class="world-text">Chili umbreytti hverri svæðisbundinni rétt. Vindaloo, tikka masala, chutney — hitinn sem Indverjar kalla "sinn eigin" kom aðeins fyrir 500 árum.</p>
+    </div>
+    <div class="world-card">
+      <div class="world-region">Írland og Norður-Evrópa</div>
+      <p class="world-text">Kartaflan varð aðal hitaeiningagjafi, sem gerði mögulegan íbúafjölgun — og þegar meindýr skall á 1845, fylgdi Írska hungursneyðin.</p>
+    </div>
+    <div class="world-card">
+      <div class="world-region">Kórea og Austur-Asía</div>
+      <p class="world-text">Áður en chili kom notaðist kimchi sinnep og engifer. Gochujang, eldheitur rauður mauki miðlægur í kóresk kynni, er eingöngu mögulegt þökk sé spænskum verslunarslóðum.</p>
+    </div>
+    <div class="world-card">
+      <div class="world-region">Vestur-Afríka</div>
+      <p class="world-text">Maís varð ríkjandi ræktun meginlandsins, fæðir milljónir. Hann endurskapaði landbúnaðarstarfsemi, mataræði og menningu um allt svæðið.</p>
+    </div>
+    <div class="world-card">
+      <div class="world-region">Sviss og Evrópa</div>
+      <p class="world-text">Súkkulaði, eitt sinni beiskur Astekadrykkur, var sykraður og kístur. Svissneskur og belgískur súkkulaðimenning á rætur sínar beint til spænskrar nýlenduverslunar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUOTES ══ -->
+<section class="quotes-section">
+  <div class="section-header">
+    <span class="section-label">Raddir úr sögunni</span>
+    <h2 class="section-title">Það sem þeir sáu með eigin augum</h2>
+  </div>
+  <div class="quote-block">
+    <span class="quote-mark">"</span>
+    <blockquote>Þeir borða annað mat sem þeir kalla maís, sem er góðr á bragðið bak­aður, þurrkaður og gerður í mjöl.</blockquote>
+    <cite>— Hernán Cortés, í bréfi til Karls I Spánarkonungs, lýsir maís í fyrsta sinn í evrópskri ritunarlist, 1520</cite>
+  </div>
+  <div class="quote-block">
+    <span class="quote-mark">"</span>
+    <blockquote>Þetta ávöxtur sem þeir kalla tómat gefur dásamlegt bragð í súpuna. En í mínu landi þorir enginn að borða hann — þeir segja að hann sé eitur.</blockquote>
+    <cite>— Spænskur friar skrifar frá Mexíkó, um 1560</cite>
+  </div>
+</section>
+
+<!-- ══ FULL STORY CARDS ══ -->
+<section class="stories-section" id="sögur">
+  <div class="section-header">
+    <span class="section-label">Ítarlegar sögur</span>
+    <h2 class="section-title">Hráefnin í dýpt</h2>
+  </div>
+
+  <!-- Tomato -->
+  <div class="story-card" id="sc1">
+    <div class="story-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pompeii_-_Osteria_della_Via_di_Mercurio_-_MAN.jpg/1280px-Pompeii_-_Osteria_della_Via_di_Mercurio_-_MAN.jpg" alt="Forn-Rómversk veislustofa" loading="lazy">
+    </div>
+    <div class="story-text">
+      <div class="story-num">01</div>
+      <div class="story-ingredient">Tómatur</div>
+      <h3 class="story-title">Ávöxturinn sem Evrópa óttaðist í tvær aldir</h3>
+      <p class="story-body">Astekarnir kölluðu hann <em>tomatl</em> og notuðu hann frjálslega í salsur og gúllasar. Spænskir landnemar tóku fræ heim um 1520. Í nærri tvær aldir trúðu Evrópubúar að hann væri eitraður — hann leit grunsamlegur út og tilheyrði nachtshade-fjölskyldunni. Hann var aðeins ræktaður sem skraut. Spánn og Ítalía fóru svo smátt og smátt að borða hann á 18. öld. Um 1800 var hann óaðskiljanlegur frá ítölskum og spænskum þjóðernis­kennd.</p>
+      <div class="story-impact">
+        <span class="impact-chip">Ítölsk pizza og pasta</span>
+        <span class="impact-chip">Spænskt gazpacho</span>
+        <span class="impact-chip">Tómatsósa heimsins</span>
+        <span class="impact-chip">Mexíkósk salsa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chocolate -->
+  <div class="story-card reverse" id="sc2">
+    <div class="story-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Cocoa_Pods.JPG/1280px-Cocoa_Pods.JPG" alt="Kakóávextir" loading="lazy">
+    </div>
+    <div class="story-text">
+      <div class="story-num">02</div>
+      <div class="story-ingredient">Kakó / Súkkulaði</div>
+      <h3 class="story-title">Heilagur gjaldmiðill Asteka sem varð heimsleg þráhyggja</h3>
+      <p class="story-body">Hjá Astekum var kakó heilagt. <em>Xocolatl</em> — beiskur, froðukenndur drykkur blandaður við chili og krydd — var neytt af hermönnum og gefinn goðum. Kakóbaunir voru gjaldmiðill; þræll kostaði 100 baunir. Cortés kynntist honum 1519 við hirð Moctezuma. Hann tók hann með til Spánar, þar sem hann var sykraður og geymdur sem konunglegt leyndarmál í nærri öld. Sviss gerði hann fastan um 1800.</p>
+      <div class="story-impact">
+        <span class="impact-chip">Svissneskur súkkulaði</span>
+        <span class="impact-chip">Franskt konditori</span>
+        <span class="impact-chip">Heit kakó-hefð</span>
+        <span class="impact-chip">Asteka-arfleifð varðveitt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Potato -->
+  <div class="story-card" id="sc3">
+    <div class="story-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/24701-nature-natural-beauty.jpg/1280px-24701-nature-natural-beauty.jpg" alt="Grænir kartöfluakrar">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/1280px-Patates.jpg" alt="Kartöflur" loading="lazy" style="display:block">
+    </div>
+    <div class="story-text">
+      <div class="story-num">03</div>
+      <div class="story-ingredient">Kartafla</div>
+      <h3 class="story-title">Inka-uppgötvunin sem bjargaði Norður-Evrópu</h3>
+      <p class="story-body">Inkarnir ræktuðu þúsundir kartöfluafbrigða í 8.000 ár. Spænskir landnemar tóku hana til Evrópu um 1570 og gróðursettu hana á Kanaríeyjum. Evrópskir konungar voru efasamir — Friðrik mikli Prússakonungur þurfti að þvinga bændur undir refsivaldi til að rækta hana. En orkuþéttleiki hennar bjargaði milljónum. Írland varð svo háð henni að þegar meindýr náði yfir 1845, dó ein milljón og ein milljón til viðbótar flúði.</p>
+      <div class="story-impact">
+        <span class="impact-chip">Írsk þjóðernis­kennd</span>
+        <span class="impact-chip">Þýsk kartöflusúpa</span>
+        <span class="impact-chip">Frönskur franskar</span>
+        <span class="impact-chip">Rússneskt vodka</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chili -->
+  <div class="story-card reverse" id="sc4">
+    <div class="story-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Chili_pepper_2_amk.jpg/1280px-Chili_pepper_2_amk.jpg" alt="Chili pipar" loading="lazy">
+    </div>
+    <div class="story-text">
+      <div class="story-num">04</div>
+      <div class="story-ingredient">Chili pipar</div>
+      <h3 class="story-title">Hvernig eitt rangt nafn endurskrifaði asíska matargerð</h3>
+      <p class="story-body">Kólumbus var að leita að svörtum pipar þegar hann fann chili. Hann kallaði hann ranglega "pipar" — nafn sem festist við hann að eilífu og skákar okkur enn í dag með nafnið "chili pepper". Spænskir og portúgalskir kaupmenn fluttu chili austur um Afríku til Indlands og Kína á 16. öld. Innan áratuga hafði hann þvingað sig inn í asíska matargerð svo þvert að Indverjar, Kórear og Taílendingar tala um chili sem sitt eigið fornt hráefni. Kóresk kimchi fyrir chili notaðist sinnep og engifer. Sichuan eld-brennandi bragðið? Að öllu leyti eftir 1500.</p>
+      <div class="story-impact">
+        <span class="impact-chip">Indverskur karri</span>
+        <span class="impact-chip">Kóresk kimchi og gochujang</span>
+        <span class="impact-chip">Sichuan matargerð</span>
+        <span class="impact-chip">Ungversk paprika</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla -->
+  <div class="story-card" id="sc5">
+    <div class="story-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Vanilla_planifolia_MS_4052.jpg/800px-Vanilla_planifolia_MS_4052.jpg" alt="Vanilíuplanta" loading="lazy">
+    </div>
+    <div class="story-text">
+      <div class="story-num">05</div>
+      <div class="story-ingredient">Vanilía</div>
+      <h3 class="story-title">Bragðið sem nánast hélt sig í Mexíkó til eilífðar</h3>
+      <p class="story-body">Totonac-fólk í Veracruz, Mexíkó, ræktaði vanilíuorchid í þúsundir ára. Þeir trúðu að vínviðurinn væri heilagur — fæddur úr blóði prinsessu. Astekarnir notuðu hann til að krydda <em>xocolatl</em>. Spænskur hershöfðingi Hernán Cortés tók vanilíubaunir til Evrópu á 1520. Þær voru ómögulegar að rækta — eina frævandi skordýr orchidsins var indfæddur mexíkóskur býfluga. Í 300 ár gat vanilían aðeins vaxið í Mexíkó. Árið 1841 uppgötvaði Edmond Albius, 12 ára gamall þræll á Réunion-eyju, handfrævunina — og opnaði vanilíuræktun heimsins.</p>
+      <div class="story-impact">
+        <span class="impact-chip">Madagaskar vanilíuiðnaður</span>
+        <span class="impact-chip">Frönsk bakaramenning</span>
+        <span class="impact-chip">Ís um heimsbyggðina</span>
+        <span class="impact-chip">Ilmvatnsiðnaður</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.4rem; color:rgba(253,250,245,0.8); margin-bottom:1rem;">Óseð Saga</p>
+  <p>Skólverkefni um spænskar matarheimildir og áhrif þeirra á matargerð heimsins</p>
+  <p style="margin-top:0.5rem;">Myndir frá <strong>Wikimedia Commons</strong> (almenningseign) · Textinn er á íslensku · Verkefnið er unnið með hjálp rannsókna á sögu matargerðar</p>
+  <p style="margin-top:1rem; font-size:0.75rem; opacity:0.4;">Kólumbískar skiptingar · 1492 – nútíminn</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.tl-item, .story-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
